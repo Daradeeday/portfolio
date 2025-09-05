@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Fonts are handled by next/font in layout.tsx --- */
+
+/* Dark-first design tokens */
+:root {
+  --bg: #0B0D12;
+  --surface-1: #0E1116;
+  --surface-2: #10141C;
+  --surface-3: #131825;
+
+  --text-1: #F4F6FB;
+  --text-2: #E8ECF5;
+  --text-3: #B6BED2;
+  --text-4: #8F97B3;
+
+  /* Solid palette */
+  --solid-ff3473: #FF3473;
+  --solid-ff457e: #FF457E;
+  --solid-ff5353: #FF5353;
+  --solid-ff8f4a: #FF8F4A;
+  --solid-ffdb45: #FFDB45;
+  --solid-4694ff: #4694FF;
+  --solid-30e584: #30E584;
+
+  --gray-222324: #222324;
+  --gray-848483: #848483;
+  --gray-f7f7f7: #F7F7F7;
+
+  /* Gradients */
+  --grad-blue:   linear-gradient(90deg,#4694FF,#0052C3);
+  --grad-green:  linear-gradient(90deg,#3CEFA3,#00A55F);
+  --grad-yellow: linear-gradient(90deg,#FFDB45,#C9A922);
+  --grad-pink:   linear-gradient(90deg,#FF457E,#D02559);
+  --grad-pink-pr:linear-gradient(180deg,#FF457E,#8721FF);
+
+  --ring: #FF457E; /* focus-visible ring color */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply bg-[var(--bg)] text-[var(--text-1)];
+}
+
+/* Global focus styles */
+:where(a,button,input,textarea,select,[role="button"],[tabindex]) {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-[var(--surface-1)];
+}
+
+/* Card surfaces */
+.surface {
+  background: var(--surface-1);
+  box-shadow: var(--tw-shadow), inset 0 0 0 1px rgba(255,255,255,.05);
+}
+
+/* Glass/ghost */
+.ghost {
+  background: rgba(255,255,255,.04);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  backdrop-filter: blur(8px);
+}
+
+/* Primary gradient button background helper */
+.btn-primary-bg {
+  background-image: var(--grad-pink-pr);
+}
+
+/* 3D hero fallback gradient */
+.hero-fallback {
+  background-image: radial-gradient(60% 60% at 30% 30%, rgba(255,69,126,.25), transparent 60%),
+                    radial-gradient(60% 60% at 70% 70%, rgba(70,148,255,.25), transparent 60%);
+}
+
+/* Container queries setup */
+.cq {
+  container-type: inline-size;
+}
+
+/* Scrollbar subtle */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.2) transparent;
+}
+*::-webkit-scrollbar { height: 10px; width: 10px; }
+*::-webkit-scrollbar-thumb { background: rgba(255,255,255,.16); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Typography helpers */
+.lead { @apply text-[var(--text-2)] text-lg md:text-xl; }
+.muted { @apply text-[var(--text-3)]; }
+small, .small { @apply text-[var(--text-4)] text-sm; }
+h1,h2,h3,h4,h5,h6 { @apply tracking-[-0.02em]; }
+h1 { @apply text-4xl md:text-5xl lg:text-6xl font-semibold; }
+h2 { @apply text-2xl md:text-3xl font-semibold; }
+h3 { @apply text-xl md:text-2xl font-semibold; }
+
+/* Lift on hover */
+.lift {
+  @apply transition-transform duration-300 ease-out;
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
